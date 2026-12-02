@@ -55,7 +55,7 @@
           return;
         }
 
-        const modal = global.EHModalManager.open({
+        global.EHModalManager.open({
           id: 'eh-confirm-dialog',
           title,
           bodyHtml,
@@ -75,14 +75,21 @@
               });
             }
 
+            // ModalManager.open() invokes onMount synchronously, before it
+            // returns its modal handle. Do not reference a `const modal`
+            // assigned from open() inside this callback (temporal dead zone).
+            const closeConfirmModal = () => {
+              global.EHModalManager.close('eh-confirm-dialog', { force: true });
+            };
+
             cancelBtn.addEventListener('click', () => {
               finish(false);
-              modal.close({ force: true });
+              closeConfirmModal();
             });
 
             okBtn.addEventListener('click', () => {
               finish(true);
-              modal.close({ force: true });
+              closeConfirmModal();
             });
           }
         });
