@@ -1,0 +1,978 @@
+{
+  "sourceArchive": "ExpertHub-Updated-Remediation.zip",
+  "targetRuntime": "Lucky CommonJS/Express/MySQL + browser JavaScript",
+  "policy": "Do not load ExpertHub TypeScript/React source directly in Lucky runtime.",
+  "modules": [
+    {
+      "expertHubModule": "academic-assistant",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/institution/academic-intervention.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "administration",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/contract-administration.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "ai-governance",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/ai-governance.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "analytics",
+      "luckyCandidateFiles": [
+        "src/routes/analytics.js",
+        "src/routes/institution/analytics.js",
+        "src/routes/institutions/analytics.js",
+        "public/js/dashboards/admin/analytics.js",
+        "public/js/dashboards/admin/tenant-usage-analytics.js",
+        "public/js/dashboards/institution/analytics.js",
+        "public/js/dashboards/institution/cohorts-analytics.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "api-lifecycle",
+      "luckyCandidateFiles": [
+        "src/routes/api-lifecycle.js",
+        "src/services/api-lifecycle-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "appointments",
+      "luckyCandidateFiles": [
+        "src/routes/availability.js",
+        "src/routes/consultations.js",
+        "public/js/dashboards/admin/consultations.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "assessments",
+      "luckyCandidateFiles": [
+        "src/routes/assessments.js",
+        "src/routes/rich-assessments.js",
+        "src/routes/institution/assessments.js",
+        "src/routes/institutions/assessments.js",
+        "public/js/dashboards/institution/assessments.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "audit",
+      "luckyCandidateFiles": [
+        "src/routes/audit-stream.js",
+        "src/automation/workflow-audit.js",
+        "src/compliance/accessibility-audit-engine.js",
+        "public/js/dashboards/admin/audit-logs.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "authorization",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "automation",
+      "luckyCandidateFiles": [
+        "src/routes/refund-automation.js",
+        "src/services/refund-automation-service.js",
+        "src/automation/workflow-audit.js",
+        "src/automation/automated-renewals.js",
+        "src/automation/automated-escalations.js",
+        "src/automation/automated-report-generation.js",
+        "src/automation/workflow-retry-manager.js",
+        "src/automation/workflow-template-engine.js",
+        "src/automation/workflow-notification-engine.js",
+        "src/automation/automated-followups.js",
+        "src/automation/workflow-condition-engine.js",
+        "src/automation/workflow-scheduler.js",
+        "src/automation/workflow-execution.js",
+        "src/automation/automated-onboarding.js",
+        "src/automation/workflow-registry.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "business-intelligence",
+      "luckyCandidateFiles": [
+        "src/routes/analytics.js",
+        "src/routes/institution/analytics.js",
+        "src/routes/institutions/analytics.js",
+        "public/js/dashboards/admin/analytics.js",
+        "public/js/dashboards/admin/tenant-usage-analytics.js",
+        "public/js/dashboards/institution/analytics.js",
+        "public/js/dashboards/institution/cohorts-analytics.js",
+        "src/routes/institutional-scheduled-reports.js",
+        "src/routes/reports-export.js",
+        "src/routes/institution/reports.js",
+        "src/routes/institutions/reports.js",
+        "src/automation/automated-report-generation.js",
+        "src/compliance/compliance-report-generator.js",
+        "public/js/dashboards/institution/scheduled-reports.js",
+        "public/js/dashboards/institution/report-builder.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "capacity-planning",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/platform-capacity-planning.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "career-intelligence",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "certificates",
+      "luckyCandidateFiles": [
+        "src/routes/certificates-engine.js",
+        "src/routes/certificates.js",
+        "src/routes/institution/certificates.js",
+        "src/routes/institutions/certificates.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "commerce",
+      "luckyCandidateFiles": [
+        "src/routes/payments.js",
+        "src/routes/subscriptions-billing.js",
+        "src/routes/webhooks-subscriptions.js",
+        "src/routes/subscriptions.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "communication",
+      "luckyCandidateFiles": [
+        "src/routes/communication-architecture.js",
+        "src/services/communication-architecture-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "communication-architecture",
+      "luckyCandidateFiles": [
+        "src/routes/communication-architecture.js",
+        "src/services/communication-architecture-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "competency-intelligence",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/institution/competency-tracking.js",
+        "src/routes/institution/skills.js",
+        "src/routes/institutions/skills.js",
+        "public/js/dashboards/institution/skills-gap.js",
+        "public/js/dashboards/institution/skills.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "compliance",
+      "luckyCandidateFiles": [
+        "src/routes/tax-compliance.js",
+        "src/compliance/compliance-report-generator.js",
+        "src/compliance/compliance-obligation-tracker.js",
+        "src/compliance/regulatory-register.js",
+        "src/compliance/accessibility-audit-engine.js",
+        "src/compliance/compliance-evidence-manager.js",
+        "src/compliance/cross-border-data-controls.js",
+        "src/compliance/policy-version-manager.js",
+        "src/compliance/consent-purpose-manager.js",
+        "src/compliance/data-retention-policy.js",
+        "src/compliance/vendor-risk-assessment.js",
+        "public/js/dashboards/admin/accessibility-compliance.js",
+        "public/js/dashboards/institution/compliance.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "consultations",
+      "luckyCandidateFiles": [
+        "src/routes/consultations.js",
+        "public/js/dashboards/admin/consultations.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "content-management",
+      "luckyCandidateFiles": [
+        "src/routes/content-rights.js",
+        "src/services/content-rights-service.js",
+        "src/security/upload-content-validator.js",
+        "public/js/dashboards/admin/content-governance.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "content-rights",
+      "luckyCandidateFiles": [
+        "src/routes/content-rights.js",
+        "src/services/content-rights-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "cost-management",
+      "luckyCandidateFiles": [
+        "src/routes/cost-management.js",
+        "src/services/cost-management-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "course-catalog",
+      "luckyCandidateFiles": [
+        "src/routes/eschool.js",
+        "src/services/eschool-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "crm",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "customer-success",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/customer-success-management.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "data-governance",
+      "luckyCandidateFiles": [
+        "src/routes/data-quality.js",
+        "src/services/data-quality-service.js",
+        "public/js/dashboards/admin/data-quality-console.js",
+        "src/routes/dsar-privacy.js",
+        "src/routes/privacy.js",
+        "src/routes/tax-compliance.js",
+        "src/compliance/compliance-report-generator.js",
+        "src/compliance/compliance-obligation-tracker.js",
+        "src/compliance/regulatory-register.js",
+        "src/compliance/accessibility-audit-engine.js",
+        "src/compliance/compliance-evidence-manager.js",
+        "src/compliance/cross-border-data-controls.js",
+        "src/compliance/policy-version-manager.js",
+        "src/compliance/consent-purpose-manager.js",
+        "src/compliance/data-retention-policy.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "developer-platform",
+      "luckyCandidateFiles": [
+        "src/routes/developer-platform.js",
+        "src/services/developer-platform-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "digital-assets",
+      "luckyCandidateFiles": [
+        "src/routes/digital-products.js",
+        "src/routes/uploads.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "digital-trust",
+      "luckyCandidateFiles": [
+        "src/routes/digital-trust.js",
+        "src/services/digital-trust-service.js",
+        "public/js/dashboards/admin/digital-trust-console.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "document-management",
+      "luckyCandidateFiles": [
+        "src/services/document-generation-service.js",
+        "src/routes/uploads.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "enterprise-services",
+      "luckyCandidateFiles": [
+        "src/routes/service-packages.js",
+        "src/routes/service-contracts.js",
+        "src/routes/enterprise-onboarding.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "eschool",
+      "luckyCandidateFiles": [
+        "src/routes/eschool.js",
+        "src/services/eschool-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "events",
+      "luckyCandidateFiles": [
+        "src/routes/events-rsvp.js",
+        "public/js/dashboards/admin/events.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "examination",
+      "luckyCandidateFiles": [
+        "src/routes/examination-integrity.js",
+        "src/services/examination-integrity-service.js",
+        "public/js/dashboards/institution/examination-management.js",
+        "public/js/dashboards/institution/examination-moderation.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "examination-integrity",
+      "luckyCandidateFiles": [
+        "src/routes/examination-integrity.js",
+        "src/services/examination-integrity-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "expansion-control",
+      "luckyCandidateFiles": [
+        "src/routes/expansion-control.js",
+        "src/services/expansion-control-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "experimentation",
+      "luckyCandidateFiles": [
+        "src/routes/platform-experimentation.js",
+        "src/routes/experimentation.js",
+        "src/services/experimentation-service.js",
+        "src/services/platform-experimentation-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "experts",
+      "luckyCandidateFiles": [
+        "src/routes/experts.js",
+        "public/js/dashboards/admin/experts.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "financial-risk",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/fraud.js",
+        "src/routes/chargebacks.js",
+        "src/services/chargeback-service.js",
+        "public/js/dashboards/admin/chargeback-management.js",
+        "src/compliance/vendor-risk-assessment.js",
+        "public/js/dashboards/institution/institutional-risk-register.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "gamification",
+      "luckyCandidateFiles": [
+        "src/routes/streaks.js",
+        "src/routes/loyalty-programmes.js",
+        "src/services/loyalty-service.js",
+        "public/js/dashboards/admin/loyalty-management.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "identity",
+      "luckyCandidateFiles": [
+        "src/integrations/identity-verification-provider.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "identity-management",
+      "luckyCandidateFiles": [
+        "src/routes/auth.js",
+        "src/security/security-alert-escalation.js",
+        "src/security/credential-leak-monitor.js",
+        "src/security/api-abuse-detection.js",
+        "src/security/encryption-key-manager.js",
+        "src/security/file-malware-scanner.js",
+        "src/security/account-takeover-detection.js",
+        "src/security/security-policy-engine.js",
+        "src/security/session-anomaly-detection.js",
+        "src/security/security-posture-monitor.js",
+        "src/security/secret-rotation-manager.js",
+        "src/security/device-trust.js",
+        "src/security/upload-content-validator.js",
+        "src/security/privileged-access-review.js",
+        "src/security/sensitive-action-approval.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "incident-management",
+      "luckyCandidateFiles": [
+        "src/routes/incident-management.js",
+        "src/services/incident-management-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "information-lifecycle",
+      "luckyCandidateFiles": [
+        "src/routes/information-lifecycle.js",
+        "src/services/information-lifecycle-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "infrastructure-costs",
+      "luckyCandidateFiles": [
+        "src/routes/infrastructure-costs.js",
+        "src/services/infrastructure-costs-service.js",
+        "public/js/dashboards/admin/infrastructure-costs.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "institutions",
+      "luckyCandidateFiles": [
+        "src/routes/admin-institutions.js",
+        "src/routes/institutions/misc.js",
+        "src/routes/institutions/assessments.js",
+        "src/routes/institutions/mon",
+        "src/routes/institutions/index.js",
+        "src/routes/institutions/cohorts.js",
+        "src/routes/institutions/reports.js",
+        "src/routes/institutions/profile.js",
+        "src/routes/institutions/sessions.js",
+        "src/routes/institutions/programmes.js",
+        "src/routes/institutions/governance.js",
+        "src/routes/institutions/trainees.js",
+        "src/routes/institutions/analytics.js",
+        "src/routes/institutions/skills.js",
+        "src/routes/institutions/certificates.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "integration-marketplace",
+      "luckyCandidateFiles": [
+        "src/routes/integration-marketplace.js",
+        "src/services/integration-marketplace-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "integrations",
+      "luckyCandidateFiles": [
+        "src/integrations/sms-provider-fallback.js",
+        "src/integrations/google-drive.js",
+        "src/integrations/salesforce.js",
+        "src/integrations/mpesa-daraja.js",
+        "src/integrations/quickbooks.js",
+        "src/integrations/s3-storage.js",
+        "src/integrations/geolocation-provider.js",
+        "src/integrations/google-maps.js",
+        "src/integrations/whatsapp-business.js",
+        "src/integrations/jitsi.js",
+        "src/integrations/microsoft-teams.js",
+        "src/integrations/zoom.js",
+        "src/integrations/google-meet.js",
+        "src/integrations/vonage.js",
+        "src/integrations/identity-verification-provider.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "intellectual-property",
+      "luckyCandidateFiles": [
+        "src/routes/intellectual-property.js",
+        "src/services/intellectual-property-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "learners",
+      "luckyCandidateFiles": [
+        "src/routes/user.js",
+        "public/js/dashboards/admin/users.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "learning",
+      "luckyCandidateFiles": [
+        "src/routes/learning-paths.js",
+        "public/js/dashboards/admin/learning.js",
+        "public/js/dashboards/institution/learning-paths.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "learning-experience",
+      "luckyCandidateFiles": [
+        "src/routes/eschool.js",
+        "src/services/eschool-service.js",
+        "src/routes/learning-paths.js",
+        "public/js/dashboards/admin/learning.js",
+        "public/js/dashboards/institution/learning-paths.js",
+        "src/routes/progress.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "learning-pathways",
+      "luckyCandidateFiles": [
+        "src/routes/learning-paths.js",
+        "public/js/dashboards/institution/learning-paths.js",
+        "public/js/dashboards/admin/learning.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "localization",
+      "luckyCandidateFiles": [
+        "src/routes/localization.js",
+        "src/services/localization-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "marketplace",
+      "luckyCandidateFiles": [
+        "src/routes/integration-marketplace.js",
+        "src/routes/marketplace-matching.js",
+        "src/services/integration-marketplace-service.js",
+        "public/js/dashboards/institution/marketplace.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "mentorship",
+      "luckyCandidateFiles": [
+        "src/routes/mentorship.js",
+        "src/routes/mentorship-sessions.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "multi-region",
+      "luckyCandidateFiles": [
+        "src/routes/multi-region.js",
+        "src/services/multi-region-service.js",
+        "public/js/dashboards/admin/multi-region-control.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "notifications",
+      "luckyCandidateFiles": [
+        "src/routes/notifications.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "offline-engine",
+      "luckyCandidateFiles": [
+        "src/routes/offline-engine.js",
+        "src/services/offline-engine-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "organizations",
+      "luckyCandidateFiles": [
+        "src/routes/organizations.js",
+        "src/services/organizations-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "partnerships",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "payments",
+      "luckyCandidateFiles": [
+        "src/routes/payments.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "platform-experimentation",
+      "luckyCandidateFiles": [
+        "src/routes/platform-experimentation.js",
+        "src/services/platform-experimentation-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "platform-health",
+      "luckyCandidateFiles": [
+        "src/routes/platform-health.js",
+        "src/services/platform-health-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "privacy-management",
+      "luckyCandidateFiles": [
+        "src/routes/dsar-privacy.js",
+        "src/routes/privacy.js",
+        "src/routes/consent.js",
+        "src/compliance/consent-purpose-manager.js",
+        "public/js/components/cookie-consent.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "professional-accreditation",
+      "luckyCandidateFiles": [
+        "src/routes/professional-accreditation.js",
+        "src/services/professional-accreditation-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "professional-marketplace",
+      "luckyCandidateFiles": [
+        "src/routes/integration-marketplace.js",
+        "src/routes/marketplace-matching.js",
+        "src/services/integration-marketplace-service.js",
+        "public/js/dashboards/institution/marketplace.js",
+        "src/routes/experts.js",
+        "public/js/dashboards/admin/experts.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "recommendations",
+      "luckyCandidateFiles": [
+        "src/routes/recommendation-feedback.js",
+        "src/services/recommendation-feedback-service.js",
+        "src/routes/marketplace-matching.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "referrals",
+      "luckyCandidateFiles": [
+        "src/routes/referrals.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "reporting",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "research-innovation",
+      "luckyCandidateFiles": [
+        "src/routes/research-innovation.js",
+        "src/services/research-innovation-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "resource-optimization",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/platform-capacity-planning.js",
+        "src/routes/infrastructure-costs.js",
+        "src/services/infrastructure-costs-service.js",
+        "public/js/dashboards/admin/infrastructure-costs.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "resources",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "revenue-intelligence",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/finance.js",
+        "src/routes/payouts.js",
+        "src/routes/payout-reconciliation.js",
+        "public/js/dashboards/admin/payouts.js",
+        "public/js/dashboards/admin/payout-reconciliation.js",
+        "src/routes/commission-management.js",
+        "src/services/commission-service.js",
+        "public/js/dashboards/admin/commission-management.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "reviews",
+      "luckyCandidateFiles": [
+        "src/routes/course-reviews.js",
+        "public/js/dashboards/admin/reviews.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "rules-engine",
+      "luckyCandidateFiles": [
+        "src/routes/rules-engine.js",
+        "src/services/rules-engine-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "search",
+      "luckyCandidateFiles": [
+        "src/routes/research-innovation.js",
+        "src/routes/saved-searches.js",
+        "src/routes/search.js",
+        "src/routes/catalog-search.js",
+        "src/services/research-innovation-service.js",
+        "public/js/dashboards/institution/research-projects.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "service-catalogue",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/service-catalogue.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "service-level-management",
+      "luckyCandidateFiles": [
+        "src/routes/service-level-management.js",
+        "src/services/service-level-management-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "subscriptions",
+      "luckyCandidateFiles": [
+        "src/routes/subscriptions-billing.js",
+        "src/routes/webhooks-subscriptions.js",
+        "src/routes/subscriptions.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "support",
+      "luckyCandidateFiles": [
+        "src/routes/support.js",
+        "public/js/dashboards/admin/support.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "threat-detection",
+      "luckyCandidateFiles": [
+        "src/security/security-alert-escalation.js",
+        "src/security/credential-leak-monitor.js",
+        "src/security/api-abuse-detection.js",
+        "src/security/encryption-key-manager.js",
+        "src/security/file-malware-scanner.js",
+        "src/security/account-takeover-detection.js",
+        "src/security/security-policy-engine.js",
+        "src/security/session-anomaly-detection.js",
+        "src/security/security-posture-monitor.js",
+        "src/security/secret-rotation-manager.js",
+        "src/security/device-trust.js",
+        "src/security/upload-content-validator.js",
+        "src/security/privileged-access-review.js",
+        "src/security/sensitive-action-approval.js",
+        "src/security/security-event-correlator.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "timetable-optimization",
+      "luckyCandidateFiles": [
+        "src/routes/timetable-optimization.js",
+        "src/services/timetable-optimization-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "trust-safety",
+      "luckyCandidateFiles": [
+        "src/routes/moderation.js",
+        "public/js/dashboards/admin/moderation-queue.js",
+        "public/js/dashboards/institution/examination-moderation.js",
+        "src/routes/digital-trust.js",
+        "src/services/digital-trust-service.js",
+        "public/js/dashboards/admin/digital-trust-console.js",
+        "src/routes/incident-management.js",
+        "src/services/incident-management-service.js",
+        "public/js/dashboards/admin/incident-command.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "users",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/users.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "virtual-laboratories",
+      "luckyCandidateFiles": [
+        "src/routes/virtual-laboratories.js",
+        "src/services/virtual-laboratories-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "vulnerability-management",
+      "luckyCandidateFiles": [
+        "src/routes/vulnerability-management.js",
+        "src/services/vulnerability-management-service.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "wallets",
+      "luckyCandidateFiles": [
+        "src/routes/payments.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "withdrawals",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    },
+    {
+      "expertHubModule": "workflow-orchestration",
+      "luckyCandidateFiles": [
+        "src/automation/workflow-audit.js",
+        "src/automation/workflow-retry-manager.js",
+        "src/automation/workflow-template-engine.js",
+        "src/automation/workflow-notification-engine.js",
+        "src/automation/workflow-condition-engine.js",
+        "src/automation/workflow-scheduler.js",
+        "src/automation/workflow-execution.js",
+        "src/automation/workflow-registry.js",
+        "src/automation/workflow-engine.js",
+        "src/automation/workflow-approval-engine.js",
+        "public/js/dashboards/admin/workflows.js",
+        "src/routes/refund-automation.js",
+        "src/services/refund-automation-service.js",
+        "src/automation/automated-renewals.js",
+        "src/automation/automated-escalations.js"
+      ],
+      "status": "candidate-existing",
+      "note": "Candidate paths only; verify route wiring, authorization, persistence and UI workflow before treating as feature parity."
+    }
+  ]
+}

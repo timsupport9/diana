@@ -1,0 +1,312 @@
+{
+  "sourceArchive": "ExpertHub-Updated-Remediation.zip",
+  "targetUI": "Lucky browser JavaScript dashboards",
+  "features": [
+    {
+      "expertHubFeature": "academic-assistant",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/academic.js",
+        "public/js/dashboards/institution/academic-intervention.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "analytics-reporting",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "appointments",
+      "luckyCandidateFiles": [
+        "public/dashboards/expert/availability.js",
+        "public/dashboards/user/consultations.js",
+        "public/dashboards/expert/group-consultations.js",
+        "public/dashboards/expert/consultations.js",
+        "public/js/dashboards/admin/consultations.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "assessments",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/assessments.js",
+        "public/js/dashboards/institution/assessments.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "automation-workflows",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "business-intelligence",
+      "luckyCandidateFiles": [
+        "public/dashboards/expert/course-analytics.js",
+        "public/dashboards/expert/analytics.js",
+        "public/js/dashboards/admin/analytics.js",
+        "public/js/dashboards/admin/tenant-usage-analytics.js",
+        "public/js/dashboards/institution/analytics.js",
+        "public/js/dashboards/institution/cohorts-analytics.js",
+        "public/dashboards/user/parent-progress-reports.js",
+        "public/js/dashboards/institution/scheduled-reports.js",
+        "public/js/dashboards/institution/report-builder.js",
+        "public/js/dashboards/institution/reports.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "career-intelligence",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/career.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "certificates",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/certificates.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "commerce",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/wallet.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "competency-intelligence",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/competency-matrix.js",
+        "public/js/dashboards/institution/competency-tracking.js",
+        "public/dashboards/user/skills.js",
+        "public/js/dashboards/institution/skills-gap.js",
+        "public/js/dashboards/institution/skills.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "consultations",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/consultations.js",
+        "public/dashboards/expert/group-consultations.js",
+        "public/dashboards/expert/consultations.js",
+        "public/js/dashboards/admin/consultations.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "corporate-training",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "course-authoring",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "course-discovery",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "crm-success",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "developer-integrations",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "enterprise-ops",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "events",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/events.js",
+        "public/dashboards/expert/events.js",
+        "public/js/dashboards/admin/events.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "examination-integrity",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "file-management",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "gamification",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/loyalty-management.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "governance-compliance",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "identity",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "institutions-management",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "learning-paths",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/learning-paths.js",
+        "public/js/dashboards/institution/learning-paths.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "learning-player",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "live-room",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "marketplace",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/institution/marketplace.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "mentorship",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/mentorship.js",
+        "public/dashboards/user/mentorship-milestones.js",
+        "public/dashboards/expert/mentorship.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "messaging",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "notifications",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/notifications.js",
+        "public/dashboards/expert/notifications.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "payments",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "referrals",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/referrals.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "resources",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/resources.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "reviews",
+      "luckyCandidateFiles": [
+        "public/dashboards/expert/reviews.js",
+        "public/js/dashboards/admin/reviews.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "scheduling",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "search",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/institution/research-projects.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "subscriptions",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "support-disputes",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "timetable-optimization",
+      "luckyCandidateFiles": [],
+      "status": "needs-gap-review"
+    },
+    {
+      "expertHubFeature": "trust-safety",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/moderation-queue.js",
+        "public/js/dashboards/institution/examination-moderation.js",
+        "public/js/dashboards/admin/digital-trust-console.js",
+        "public/js/dashboards/admin/incident-command.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "virtual-labs",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/virtual-labs.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "wallet",
+      "luckyCandidateFiles": [
+        "public/dashboards/user/wallet.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "withdrawals",
+      "luckyCandidateFiles": [
+        "public/dashboards/expert/withdrawals.js"
+      ],
+      "status": "candidate-existing"
+    },
+    {
+      "expertHubFeature": "workflow-orchestration",
+      "luckyCandidateFiles": [
+        "public/js/dashboards/admin/workflows.js",
+        "public/js/dashboards/institution/attendance-automation.js"
+      ],
+      "status": "candidate-existing"
+    }
+  ]
+}
