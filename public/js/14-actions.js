@@ -635,8 +635,6 @@ function rerenderRoleContent() {
     renderInstitutionCharts();
     attachInstitutionInteractions();
   }
-  const bridgeRole = currentUserRole === 'user' ? 'learner' : currentUserRole;
-  if (window.DashboardModuleBridge?.has(bridgeRole, activeTab)) DashboardModuleBridge.mount(bridgeRole, activeTab, el);
 }
 
 /* ============================================================

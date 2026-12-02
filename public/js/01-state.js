@@ -374,13 +374,3 @@ OFFLINE_QUEUE._hydrate();
 
 window.addEventListener('online',  () => { connectionStatus = 'online';  OFFLINE_QUEUE.flush(); });
 window.addEventListener('offline', () => { connectionStatus = 'offline'; });
-/* Harmonised Compatibility Bridge */
-(function () {
-  if (typeof window === 'undefined') return;
-  window.EHState = window.EHState || {};
-  window.EHState.harmonised = Object.assign({
-    version: '2.0-harmonised',
-    featureFlags: window.EHFeatureFlags || {},
-    activeView: null
-  }, window.EHState.harmonised || {});
-})();

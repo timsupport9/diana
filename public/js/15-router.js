@@ -1,12 +1,46 @@
 /* ============================================================
-   ExpertHub 2.0 — 15-router.js (Harmonised Full-Surface Router)
+   ExpertHub 2.0 — 15-router.js
+   Router + hashchange listener + keyboard shortcuts + init().
+   MUST load LAST.
    ============================================================ */
 
+/* ============================================================
+   PUBLIC FRONT DOOR — routePublic()
+   ------------------------------------------------------------
+   Dispatches to js/public/pages/* before any auth or dashboard
+   logic runs. Returns true when a public page handled the hash,
+   so the caller can `return` immediately.
+
+   Public routes owned by this function:
+     #/courses          → PublicUI.pages.courses.render()
+     #/courses/:id      → PublicUI.pages.courseDetail.render({ id })
+     #/experts          → PublicUI.pages.experts.render()
+     #/experts/:id      → PublicUI.pages.expertDetail.render({ id })
+     #/events           → PublicUI.pages.events.render()
+     #/events/:id       → PublicUI.pages.eventDetail.render({ id })
+     #/resources        → PublicUI.pages.resources.render()
+     #/about            → PublicUI.pages.about.render()
+     #/contact          → PublicUI.pages.contact.render()
+     #/institutions     → PublicUI.pages.institutions.render()
+
+   Deliberately NOT handled here:
+     #/                 → falls through so that:
+                            • guests        → renderLanding()
+                            • authenticated → dashboard
+     #/login, #/register, #/forgot, #/reset, #/verify/*,
+     #/setup-account    → still handled by the auth block below.
+
+   If PublicUI is unavailable (script error), this returns false
+   and everything degrades to the original 15-file behaviour.
+   ============================================================ */
 function routePublic(hash) {
   var P = window.PublicUI;
   if (!P || !P.pages) return false;
 
   var raw = String(hash || '').replace(/^#/, '');
+
+  /* Support #/#anchor links (e.g. #/#pricing from the footer).
+     Split off the trailing anchor before parsing the route. */
   var anchor = null;
   var innerHash = raw.indexOf('#', 1);
   if (innerHash !== -1) {
@@ -22,87 +56,73 @@ function routePublic(hash) {
 
   var handled = false;
 
-  const pageMap = {
-    'resources':     'resources',
-    'about':         'about',
-    'contact':       'contact',
-    'institutions':  'institutions',
-    'marketplace':   'digitalMarketplace',
-    'opportunities': 'businessOpportunities',
-    'packages':      'servicePackages',
-    'services':      'servicePackages',
-    'pathways':      'careerPathways',
-    'suppliers':     'supplierDirectory',
-    'status':        'status',
-    'pricing':       'pricing',
-    'legal':         'legal',
-    'privacy':       'legal',
-    'terms':         'legal',
-    'faq':           'faq',
-    'blog':          'blog',
-    'partners':      'partners',
-  };
+  switch (key) {
+    case 'courses':
+      if (id && P.pages.courseDetail)      { P.pages.courseDetail.render({ id: id }); handled = true; }
+      else if (P.pages.courses)            { P.pages.courses.render({ query: qs });  handled = true; }
+      break;
 
-  if (key === 'courses') {
-    if (id && P.pages.courseDetail) { P.pages.courseDetail.render({ id }); handled = true; }
-    else if (P.pages.courses)       { P.pages.courses.render({ query: qs }); handled = true; }
-  } else if (key === 'experts') {
-    if (id && P.pages.expertDetail) { P.pages.expertDetail.render({ id }); handled = true; }
-    else if (P.pages.experts)       { P.pages.experts.render(); handled = true; }
-  } else if (key === 'events') {
-    if (id && P.pages.eventDetail)  { P.pages.eventDetail.render({ id }); handled = true; }
-    else if (P.pages.events)        { P.pages.events.render(); handled = true; }
-  } else if (key === 'verify') {
-    if (P.pages.verifyCertificate)  { P.pages.verifyCertificate.render({ serial: id || qs.get('serial') }); handled = true; }
-    else if (window.EHVerifyCertificatePage) { window.EHVerifyCertificatePage.render(document.getElementById('app-root'), { serial: id }); handled = true; }
-  } else if (pageMap[key]) {
-    const target = P.pages[pageMap[key]] || P.pages[key];
-    if (target && typeof target.render === 'function') {
-      target.render({ id, query: qs });
-      handled = true;
-    }
+    case 'experts':
+      if (id && P.pages.expertDetail)      { P.pages.expertDetail.render({ id: id }); handled = true; }
+      else if (P.pages.experts)            { P.pages.experts.render();                handled = true; }
+      break;
+
+    case 'events':
+      if (id && P.pages.eventDetail)       { P.pages.eventDetail.render({ id: id });  handled = true; }
+      else if (P.pages.events)             { P.pages.events.render();                 handled = true; }
+      break;
+
+    case 'resources':
+      if (P.pages.resources)               { P.pages.resources.render();              handled = true; }
+      break;
+
+    case 'about':
+      if (P.pages.about)                   { P.pages.about.render();                  handled = true; }
+      break;
+
+    case 'contact':
+      if (P.pages.contact)                 { P.pages.contact.render();                handled = true; }
+      break;
+
+    case 'institutions':
+      if (P.pages.institutions)            { P.pages.institutions.render();           handled = true; }
+      break;
+
+    default:
+      return false;
   }
 
   if (!handled) return false;
 
+  /* Scroll behaviour after a public route change. */
   if (anchor) {
     setTimeout(function () {
       var el = document.getElementById(anchor);
       if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 60);
   } else {
-    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (_) { window.scrollTo(0, 0); }
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); }
+    catch (_) { window.scrollTo(0, 0); }
   }
 
+  /* Fire analytics if the public layer exposes it. */
   if (P.analytics && typeof P.analytics.track === 'function') {
     try { P.analytics.track('page_view', { path: path }); } catch (_) {}
   }
+
   return true;
 }
 
-async function hydrateActiveDashboardTab(role, tab) {
-  try {
-    if (role === 'learner' || role === 'user') {
-      if (typeof window.hydrateUserTab === 'function') await window.hydrateUserTab(tab);
-    } else if (role === 'expert') {
-      if (typeof window.hydrateExpertTab === 'function') await window.hydrateExpertTab(tab);
-    } else if (role === 'admin') {
-      if (typeof window.hydrateAdminTab === 'function') await window.hydrateAdminTab(tab);
-    } else if (role === 'institution') {
-      if (typeof window.hydrateInstitutionTab === 'function') await window.hydrateInstitutionTab(tab);
-    }
-  } catch (err) {
-    console.error('[router] tab hydration failed:', { role, tab, message: err?.message || String(err) });
-    const host = document.getElementById('role-content');
-    if (host) { const note = document.createElement('p'); note.className = 'alert alert-warning'; note.textContent = `Could not load ${tab} data: ${err?.message || 'Unknown error'}`; host.prepend(note); }
-  }
-}
-
+/* ============================================================
+   ROUTER
+   ============================================================ */
 async function route() {
   const hash = location.hash || '#/';
 
+  /* ---- Public front door takes priority --------------------- */
   if (routePublic(hash)) return;
 
+  /* ---- Auth pages ------------------------------------------- */
   if (hash === '#/login') return renderLogin();
   if (hash === '#/register') return renderRegister();
   if (hash.startsWith('#/forgot')) return renderForgot();
@@ -116,6 +136,7 @@ async function route() {
     return renderSetupAccount(params.get('email'), params.get('token'));
   }
 
+  /* ---- Landing (guests) or Dashboard (authenticated) -------- */
   if (!authToken) return renderLanding();
 
   appPhase = 'dashboard';
@@ -137,16 +158,13 @@ async function route() {
 
   const seg = hash.replace('#/', '').split('/');
   if (seg[1]) activeTab = seg[1];
-
-  await hydrateActiveDashboardTab(currentUserRole, activeTab);
   renderDashboard();
-  const bridgeRole = currentUserRole === 'user' ? 'learner' : currentUserRole;
-  if (window.DashboardModuleBridge?.has(bridgeRole, activeTab)) DashboardModuleBridge.mount(bridgeRole, activeTab, document.getElementById('role-content'));
   startPolling();
 }
 
 window.addEventListener('hashchange', route);
 
+/* Keyboard shortcuts */
 document.addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
   if (e.key === 'Escape') closeModal();
@@ -156,6 +174,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
+/* ---------- Bootstrap ---------- */
 (function init() {
   initTheme();
   const savedToken = localStorage.getItem('token');
@@ -172,3 +191,7 @@ document.addEventListener('keydown', e => {
   }
   route();
 })();
+
+/* ============================================================
+   END OF FILE
+   ============================================================ */
